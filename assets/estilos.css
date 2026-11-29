@@ -385,3 +385,12 @@ button.menu { background: none; border: 0; padding: 8px 0; font: inherit; font-s
 .cierre-centrado { text-align: center; }
 .cierre-centrado .filete { margin-left: auto; margin-right: auto; }
 .cierre-centrado h2 { margin-left: auto; margin-right: auto; max-width: 860px; }
+
+/* El boton flotante de WhatsApp: siempre a la mano, en todas las pestanas (Eva, 29 nov 2026).
+   Lleva al enlace general de Contacto ("les escribo desde su pagina") */
+footer > a.whatsapp-flotante { position: fixed; right: 24px; bottom: 24px; z-index: 50; width: 60px; height: 60px; border-radius: 50%;
+  background: var(--verde); color: var(--blanco-calido); display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 8px 24px rgba(11,18,34,.35); transition: transform .25s ease; }
+.whatsapp-flotante:hover { transform: scale(1.07); }
+@media (max-width: 900px) { footer > a.whatsapp-flotante { right: 16px; bottom: 16px; width: 56px; height: 56px; } }
+@media print { .whatsapp-flotante { display: none !important; } }
