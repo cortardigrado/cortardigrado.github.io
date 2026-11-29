@@ -1,0 +1,382 @@
+@font-face { font-family: "Andada Pro"; src: url("AndadaPro.ttf") format("truetype"); font-weight: 400 800; font-style: normal; }
+@font-face { font-family: "Firma"; src: url("MrsSaintDelafield-Regular.ttf") format("truetype"); }
+@font-face { font-family: "Andada Pro"; src: url("AndadaPro-Italic.ttf") format("truetype"); font-weight: 400 800; font-style: italic; }
+
+:root {
+  --navy: #162135;
+  --navy-hondo: #111a2b;
+  --crema: #FFE3C1;
+  --blanco-calido: #FFF5EA;
+  --durazno: #FFCF97;
+  --verde: #5E8841;
+  --vino: #801714;
+  --margen: clamp(20px, 7vw, 112px);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { background: var(--navy); }
+body { font-family: "Andada Pro", Georgia, serif; font-size: 19px; line-height: 1.6; background: var(--navy); color: var(--navy); -webkit-font-smoothing: antialiased; }
+img { display: block; max-width: 100%; }
+figure { margin: 0; }
+a { color: inherit; text-decoration: none; }
+strong { font-weight: 700; }
+
+/* Las dos bases del kit: la noche y el papel */
+.noche { background: var(--navy); color: var(--blanco-calido); position: relative; overflow: hidden; }
+.noche strong { color: var(--durazno); }
+.papel { background: radial-gradient(ellipse 90% 120% at 15% 0%, #fff6ea 0%, #fff1df 55%, #ffe8cc 100%); color: var(--navy); position: relative; overflow: hidden; }
+.papel strong { color: var(--vino); }
+.papel > * { position: relative; z-index: 1; }
+/* La noche: la piel de huella del kit (lamina 1), apenas visible */
+/* La textura queda fija a la pantalla: se ve igual en todas las secciones, cortas o largas */
+.piel { background-color: var(--navy);
+  background-image: linear-gradient(rgba(22,33,53,.4), rgba(22,33,53,.4)), url("textura_huella_navy.png");
+  background-size: auto, cover; background-repeat: no-repeat; background-position: center; background-attachment: scroll, fixed; }
+@media (max-width: 900px) { .piel { background-attachment: scroll; background-size: auto, 900px auto; background-repeat: no-repeat, repeat; background-position: 0 0, center top; } }
+
+.seccion { padding: 120px var(--margen) 128px; }
+.columna { max-width: 660px; position: relative; z-index: 2; }
+
+/* El filete del kit sobre cada título */
+.filete { width: min(420px, 60%); height: 1px; margin-bottom: 28px; opacity: .55; }
+.noche .filete { background: var(--durazno); }
+.papel .filete { background: var(--navy); }
+
+h1, h2, h3 { font-weight: 600; letter-spacing: -0.01em; }
+h2 { font-size: clamp(34px, 4.6vw, 58px); line-height: 1.05; margin-bottom: 36px; max-width: 900px; position: relative; z-index: 2; }
+h3 { font-size: clamp(26px, 2.4vw, 32px); line-height: 1.15; margin-bottom: 18px; }
+p + p { margin-top: 18px; }
+
+.boton { display: inline-block; margin-top: 44px; background: var(--verde); color: var(--blanco-calido); font-weight: 700; font-size: 19px; padding: 16px 32px; border-radius: 999px; }
+
+/* La barra y la portada */
+.portada { background: #0b1222 url("foto_tierra_noche.jpg") center 62% / cover no-repeat; }
+.portada::before { content: ""; position: absolute; inset: 0; z-index: 1;
+  background:
+    linear-gradient(90deg, rgba(11,18,34,.86) 0%, rgba(11,18,34,.6) 38%, rgba(11,18,34,.12) 72%),
+    linear-gradient(180deg, rgba(11,18,34,.6) 0%, rgba(11,18,34,.1) 55%, rgba(11,18,34,.5) 100%); }
+.centrada .portada::before {
+  background:
+    radial-gradient(ellipse 58% 52% at 50% 36%, rgba(11,18,34,.84) 0%, rgba(11,18,34,.55) 55%, rgba(11,18,34,.12) 100%),
+    linear-gradient(180deg, rgba(11,18,34,.5) 0%, rgba(11,18,34,.1) 55%, rgba(11,18,34,.5) 100%); }
+.portada-cuerpo { padding-bottom: 210px !important; }
+.huella-borde { position: absolute; right: 0; bottom: 0; height: 80%; width: auto; opacity: .08; z-index: 1; pointer-events: none; }
+
+.barra { position: relative; z-index: 3; display: flex; align-items: center; justify-content: space-between; padding: 36px var(--margen) 0; }
+.logo { display: block; width: 210px; height: auto; }
+.lema { display: block; margin-top: 8px; font-style: italic; font-size: 15px; color: var(--crema); opacity: .85; }
+nav { display: flex; gap: 34px; font-size: 17px; color: var(--crema); }
+.menu { display: none; font-size: 17px; color: var(--crema); align-items: center; gap: 10px; }
+.menu i { display: block; width: 22px; height: 2px; background: var(--crema); box-shadow: 0 -7px 0 var(--crema), 0 7px 0 var(--crema); }
+
+.portada-cuerpo { position: relative; z-index: 2; padding: 150px var(--margen) 170px; max-width: 1080px; }
+.cejilla { font-size: 17px; font-weight: 500; color: var(--crema); margin-bottom: 26px; display: flex; align-items: center; gap: 16px; }
+.cejilla::before { content: ""; width: 44px; height: 1px; background: var(--durazno); opacity: .7; }
+h1 { font-size: clamp(46px, 7.4vw, 104px); line-height: 1.0; color: var(--blanco-calido); margin-bottom: 34px; text-shadow: 0 2px 14px rgba(22,33,53,.45); }
+.sub { font-size: clamp(20px, 1.7vw, 24px); line-height: 1.5; max-width: 640px; color: var(--crema); }
+
+/* Primero sientes */
+.bloque-centrado { max-width: 820px; margin: 0 auto; }
+.bloque-manifiesto { max-width: none; font-size: clamp(19px, 1.6vw, 22px); line-height: 1.6; }
+.huella-papel { position: absolute; right: 0; top: 0; height: 100%; width: auto; opacity: .05; z-index: 1; pointer-events: none; }
+.papel .boton { background: var(--verde); }
+
+/* Las tres vias */
+.sec-centro .filete { margin-left: auto; margin-right: auto; }
+.sec-centro h2 { text-align: center; margin-left: auto; margin-right: auto; }
+.sec-centro .vias { margin: 0 auto; text-align: center; }
+.icono { width: 92px; height: 92px; margin: 0 auto 22px; border: 1px solid rgba(255,207,151,.45); border-radius: 50%;
+  background: rgba(255,207,151,.06); color: var(--durazno); display: flex; align-items: center; justify-content: center; }
+.vias { display: grid; grid-template-columns: repeat(3, 1fr); gap: 56px; max-width: 1200px; position: relative; z-index: 2; }
+.vias h3 { color: var(--durazno); font-size: clamp(30px, 2.8vw, 38px); }
+.vias p { font-size: 18px; color: var(--crema); }
+
+/* Mosaico: sale por el borde derecho */
+.mosaico { margin-top: 56px; display: grid; gap: 16px; max-width: 1240px;
+  grid-template-columns: 3fr 2fr;
+  grid-template-rows: clamp(130px, 15vw, 240px) clamp(130px, 15vw, 240px) clamp(170px, 19vw, 300px); }
+.foto { overflow: hidden; border-radius: 18px; min-height: 0; }
+.foto img { width: 100%; height: 100%; object-fit: cover; object-position: center 25%; transition: transform .7s ease; }
+.foto:hover img { transform: scale(1.04); }
+.m-grande { grid-column: 1; grid-row: 1 / 3; }
+.m-lado1 { grid-column: 2; grid-row: 1; }
+.m-lado2 { grid-column: 2; grid-row: 2; }
+.m-fila { grid-column: 1 / 3; grid-row: 3; display: grid; grid-template-columns: 4fr 3fr 3fr; gap: 16px; min-height: 0; }
+
+/* Propuestas */
+.propuestas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; max-width: 1240px; position: relative; z-index: 2; }
+.propuestas article { display: flex; flex-direction: column; background: var(--blanco-calido); color: var(--navy); border-radius: 22px; overflow: hidden; }
+.propuestas article img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: center 25%; transition: transform .7s ease; }
+.propuestas article:hover img { transform: scale(1.04); }
+.tarjeta { display: flex; flex-direction: column; flex: 1; padding: 28px 28px 30px; }
+.propuestas h3 { color: var(--navy); }
+.propuestas p { font-size: 18px; color: var(--navy); }
+.propuestas article strong { color: var(--vino); }
+.propuestas .boton { margin-top: auto; align-self: flex-start; padding: 13px 24px; font-size: 17px; }
+.propuestas .texto { margin-bottom: 32px; }
+
+/* Version centrada, como el doc */
+.centrada .portada-cuerpo { margin: 0 auto; text-align: center; max-width: 1000px; }
+.centrada .cejilla { justify-content: center; }
+.centrada .cejilla::after { content: ""; width: 44px; height: 1px; background: var(--durazno); opacity: .7; }
+.centrada .sub { margin: 0 auto; }
+.centrada .al-centro .filete { margin-left: auto; margin-right: auto; }
+.centrada .al-centro h2 { text-align: center; margin-left: auto; margin-right: auto; }
+.centrada .vias { margin: 0 auto; text-align: center; }
+.centrada .boton-centro { display: block; width: fit-content; margin-left: auto; margin-right: auto; }
+.centrada .propuestas { margin: 0 auto; }
+.centrada .propuestas h3 { text-align: center; }
+.centrada .propuestas .boton { align-self: center; }
+.centrada .cierre { text-align: center; }
+.centrada .cierre h2 { margin-left: auto; margin-right: auto; }
+.centrada footer { text-align: center; }
+.centrada footer .logo { margin-left: auto; margin-right: auto; }
+.centrada footer nav { justify-content: center; }
+
+/* Cierre */
+.cierre h2 { font-size: clamp(28px, 3.2vw, 42px); line-height: 1.25; font-weight: 500; max-width: 820px; margin-bottom: 0; }
+
+/* Pie */
+footer { padding: 84px var(--margen) 80px; font-size: 16px; color: var(--crema); }
+.huella-pie { position: absolute; right: 0; bottom: 0; height: 100%; width: auto; opacity: .16; pointer-events: none; }
+footer > *:not(.huella-pie) { position: relative; z-index: 2; }
+footer .logo { width: 170px; margin-bottom: 30px; }
+footer nav { margin-bottom: 26px; }
+footer p { opacity: .75; }
+footer p + p { margin-top: 6px; }
+
+@media (max-width: 900px) {
+  body { font-size: 18px; }
+  nav { display: none; }
+  footer nav { display: flex; flex-wrap: wrap; gap: 10px 22px; }
+  .menu { display: flex; }
+  .logo { width: 160px; }
+  .lema { font-size: 13px; }
+  .barra { padding-top: 24px; }
+  .portada-cuerpo { padding: 96px var(--margen) 120px; }
+  .huella-borde { height: 60%; opacity: .18; }
+  .seccion { padding: 84px var(--margen) 92px; }
+  .vias, .propuestas { grid-template-columns: 1fr; gap: 48px; }
+  .mosaico { grid-template-columns: 1fr 1fr; grid-template-rows: auto; gap: 10px; }
+  .foto { border-radius: 14px; }
+  .m-grande { grid-column: 1 / 3; grid-row: auto; aspect-ratio: 3 / 2; height: auto; }
+  .m-lado1, .m-lado2 { grid-column: auto; grid-row: auto; aspect-ratio: 4 / 3; height: auto; }
+  .m-fila { grid-column: 1 / 3; grid-row: auto; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .m-fila .foto { aspect-ratio: 4 / 3; }
+  .m-fila .foto:first-child { grid-column: 1 / 3; aspect-ratio: 16 / 9; }
+  .huella-papel { height: 55%; opacity: .05; }
+}
+
+/* Las pestañas interiores */
+.cabecera { padding-bottom: 120px; }
+.cabecera h1 { position: relative; z-index: 2; text-align: center; margin: 130px auto 0; padding: 0 var(--margen);
+  font-size: clamp(34px, 5vw, 68px); line-height: 1.05; color: var(--blanco-calido); }
+
+/* El Manifiesto: una hoja impresa, clásica, sobre la noche */
+.mesa { padding-bottom: 140px; }
+.hoja { position: relative; z-index: 2; max-width: 880px; margin: 80px auto 0; background: #FFF8EE; color: var(--navy);
+  padding: clamp(44px, 7vw, 104px) clamp(24px, 8vw, 112px) clamp(56px, 8vw, 104px);
+  border-radius: 3px; box-shadow: 0 30px 80px rgba(0,0,0,.45); }
+.hoja h1 { text-align: center; font-size: clamp(30px, 4.4vw, 56px); line-height: 1.05; letter-spacing: .02em; color: var(--navy); text-shadow: none; margin-bottom: 0; }
+.hoja strong { color: var(--navy); }
+.doble-filete { max-width: 380px; height: 6px; border-top: 1px solid var(--navy); border-bottom: 1px solid var(--navy); opacity: .55; margin: 30px auto 70px; }
+.movimiento + .movimiento { margin-top: 76px; }
+/* El separador entre capitulos: dos lineas y un rombo en vino */
+.movimiento + .movimiento::before { content: ""; display: block; width: 200px; height: 14px; margin: 0 auto 76px;
+  background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='14'><line x1='0' y1='7' x2='84' y2='7' stroke='%23162135' stroke-opacity='.6' stroke-width='1'/><line x1='116' y1='7' x2='200' y2='7' stroke='%23162135' stroke-opacity='.6' stroke-width='1'/><polygon points='100,2 105,7 100,12 95,7' fill='%23801714'/></svg>") center / contain no-repeat; }
+.numeral { display: block; text-align: center; font-size: clamp(32px, 3.2vw, 40px); line-height: 1; font-weight: 500; letter-spacing: .1em; color: var(--vino); margin-bottom: 14px; }
+.movimiento h2 { text-align: center; font-size: clamp(22px, 2.4vw, 30px); line-height: 1.25; margin: 0 auto 32px; max-width: none; }
+.movimiento p { font-size: clamp(18px, 1.45vw, 20px); line-height: 1.7; }
+.movimiento:first-of-type p:first-of-type::first-letter { float: left; font-size: 2.9em; line-height: .86; padding: 6px 10px 0 0; color: var(--vino); font-weight: 600; }
+.firma { margin-top: 96px; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.firma-trazo { position: relative; }
+.firma-escrita { display: inline-block; font-family: "Firma", cursive; font-size: clamp(60px, 7vw, 84px); line-height: 1.1; transform: rotate(-4deg); color: var(--navy); }
+.sello { position: absolute; right: -78px; top: -18px; transform: rotate(12deg); width: 62px; height: auto; opacity: .8; }
+.firma-nombre { min-width: 280px; text-align: center; border-top: 1px solid var(--navy); padding-top: 12px; font-size: 19px; font-weight: 600; letter-spacing: .03em; }
+@media (min-width: 901px) { .movimiento p { text-align: justify; hyphens: auto; } }
+
+@media (max-width: 900px) {
+  .cabecera { padding-bottom: 84px; }
+  .cabecera h1 { margin-top: 84px; }
+  .mesa { padding: 0 0 72px; }
+  .hoja { margin: 48px 14px 0; }
+}
+
+/* Para imprimir el Manifiesto: solo la hoja, en blanco y en tamaño carta */
+@media print {
+  @page { size: letter; margin: 20mm 22mm; }
+  html, body { background: #fff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .barra, body > footer { display: none !important; }
+  .mesa { background: none !important; padding: 0; }
+  .hoja { box-shadow: none; margin: 0; padding: 0; max-width: none; background: #fff; }
+  .hoja h1 { font-size: 30pt; }
+  .movimiento p { font-size: 12.5pt; line-height: 1.62; text-align: justify; }
+  .movimiento h2 { font-size: 16pt; break-after: avoid; margin-bottom: 22pt; }
+  .numeral { break-after: avoid; font-size: 26pt; margin-bottom: 8pt; }
+  /* Como un folleto clasico: cada capitulo empieza su pagina, con el adorno arriba */
+  .movimiento + .movimiento { margin-top: 0; break-before: page; page-break-before: always; }
+  .movimiento + .movimiento::before { margin: 64pt auto 34pt; }
+  .doble-filete { margin: 14pt auto 30pt; }
+  /* Ningun capitulo se parte entre dos paginas, ni queda una linea sola arriba o abajo */
+  .movimiento { break-inside: avoid; page-break-inside: avoid; }
+  .movimiento p { orphans: 3; widows: 3; }
+  /* La firma nunca se parte: trazo, sello, linea y nombre van juntos */
+  .firma { display: block; text-align: center; margin-top: 34pt; break-inside: avoid; page-break-inside: avoid; break-before: avoid; }
+  .firma-trazo { display: inline-block; }
+  .firma-escrita { font-size: 46pt; }
+  .firma-nombre { display: block; width: 240px; margin: 4pt auto 0; font-size: 12pt; }
+}
+
+/* Trayectoria: una estación por cada nombre del linaje */
+.cabecera h1 .linea { display: block; }
+.estacion { padding: 110px var(--margen) 120px; }
+.est-intro { margin-bottom: 72px; }
+.est-fila { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 5vw, 84px); align-items: center; max-width: 1240px; position: relative; z-index: 2; }
+.est-fila + .est-fila { margin-top: 88px; }
+.est-fila.invertida > :last-child { order: -1; }
+.est-texto p { font-size: clamp(18px, 1.45vw, 20px); line-height: 1.7; }
+.est-texto h3 { font-size: clamp(26px, 2.6vw, 34px); line-height: 1.2; margin-bottom: 24px; }
+.noche .est-texto h3 { color: var(--durazno); }
+.est-foto { aspect-ratio: 4 / 3; }
+.est-foto.vertical { aspect-ratio: 3 / 4; max-width: 440px; justify-self: center; width: 100%; }
+.galeria4 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.galeria4 .foto { aspect-ratio: 3 / 2; }
+.carrusel-marco { position: relative; min-width: 0; }
+.carrusel { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; border-radius: 18px; }
+.carrusel::-webkit-scrollbar { display: none; }
+.carrusel .foto { flex: 0 0 100%; aspect-ratio: 3 / 2; scroll-snap-align: start; }
+.carrusel-botones { display: flex; gap: 10px; margin-top: 16px; }
+.carrusel-botones button { width: 46px; height: 46px; border-radius: 50%; border: 1px solid rgba(255,207,151,.55); background: rgba(255,207,151,.06);
+  color: var(--durazno); font: 400 26px/1 "Andada Pro", serif; cursor: pointer; }
+@media (max-width: 900px) {
+  .estacion { padding: 80px var(--margen) 88px; }
+  .est-fila { grid-template-columns: 1fr; }
+  .est-fila.invertida > :last-child { order: 0; }
+  .est-fila + .est-fila { margin-top: 64px; }
+}
+
+/* El titulo de Trayectoria: la ultima frase en durazno y cursiva */
+.cabecera h1 .acento { color: var(--durazno); font-style: italic; }
+/* La primera estacion abre con su frase en negrita mas grande, como entrada */
+.entrada .est-texto p:first-child { font-size: clamp(22px, 1.9vw, 27px); line-height: 1.42; }
+
+/* Lo que hacemos */
+.territorio { display: grid; grid-template-columns: 220px 1fr; gap: clamp(28px, 5vw, 64px); align-items: center; max-width: 980px; margin: 56px auto 0; text-align: left; position: relative; z-index: 2; }
+.territorio + .territorio { margin-top: 72px; }
+.territorio.invertida > :first-child { order: 2; }
+.icono-grande { width: 190px; height: 190px; border-radius: 50%; border: 1px solid rgba(255,207,151,.45); background: rgba(255,207,151,.06);
+  color: var(--durazno); display: flex; align-items: center; justify-content: center; justify-self: center; }
+.territorio h3 { color: var(--durazno); font-size: clamp(28px, 2.8vw, 36px); margin-bottom: 16px; }
+.territorio p { font-size: clamp(18px, 1.45vw, 20px); line-height: 1.7; color: var(--crema); }
+.pilares { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; max-width: 1240px; margin-top: 56px; position: relative; z-index: 2; }
+.pilar { background: #FFF8EE; border: 1px solid rgba(22,33,53,.12); border-radius: 18px; padding: 26px 24px 28px; }
+.pilar .num { display: block; font-size: 30px; line-height: 1; font-weight: 500; color: var(--vino); }
+.pilar h3 { font-size: 20px; line-height: 1.3; margin: 12px 0 10px; }
+.pilar p { font-size: 16.5px; line-height: 1.6; }
+.propuesta-cierre { max-width: 780px; margin: 48px auto 0; text-align: center; position: relative; z-index: 2; }
+.propuesta-cierre p { font-size: clamp(19px, 1.6vw, 22px); line-height: 1.55; }
+.propuesta-cierre .boton { margin-top: 28px; }
+.separador-crema { width: 200px; height: 14px; margin: 96px auto; position: relative; z-index: 2;
+  background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='14'><line x1='0' y1='7' x2='84' y2='7' stroke='%23FFCF97' stroke-opacity='.6'/><line x1='116' y1='7' x2='200' y2='7' stroke='%23FFCF97' stroke-opacity='.6'/><polygon points='100,2 105,7 100,12 95,7' fill='%23FFCF97'/></svg>") center / contain no-repeat; }
+@media (max-width: 900px) {
+  .territorio { grid-template-columns: 1fr; }
+  .territorio.invertida > :first-child { order: 0; }
+  .icono-grande { width: 150px; height: 150px; justify-self: start; }
+  .pilares { grid-template-columns: 1fr 1fr; }
+  .separador-crema { margin: 72px auto; }
+}
+@media (max-width: 560px) { .pilares { grid-template-columns: 1fr; } }
+
+/* La anatomia: el cuerpo del tardigrado al centro y un pilar en cada pata */
+.territorio.invertida { grid-template-columns: 1fr 220px; }
+.organismo { display: grid; grid-template-columns: 1fr 340px 1fr; grid-template-rows: repeat(4, 1fr); row-gap: 18px; height: 744px; max-width: 1200px; margin: 64px auto 0; position: relative; z-index: 2; }
+.organismo .pilar.izq { grid-column: 1; text-align: right; }
+.organismo .pilar.der { grid-column: 3; }
+.organismo .cuerpo { grid-column: 2; grid-row: 1 / 5; width: 340px; height: 744px; color: var(--navy); }
+.organismo .pilar { align-self: center; padding: 20px 24px 22px; }
+.organismo .pilar h3 { font-size: 18.5px; margin: 0 0 8px; }
+.organismo .pilar .num { display: inline; font-size: 20px; margin-right: 4px; }
+.organismo .pilar p { font-size: 15.5px; line-height: 1.55; }
+@media (max-width: 900px) {
+  .territorio.invertida { grid-template-columns: 1fr; }
+
+}
+
+/* Los tres territorios: tres tarjetas limpias sobre la noche */
+.territorios { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; max-width: 1240px; margin: 56px auto 0; text-align: left; position: relative; z-index: 2; }
+.territorio-tarjeta { background: rgba(255,245,234,.05); border: 1px solid rgba(255,207,151,.22); border-radius: 22px; padding: 36px 32px 38px; }
+.territorio-tarjeta .icono { margin: 0 0 26px; }
+.territorio-tarjeta h3 { color: var(--durazno); font-size: clamp(26px, 2.4vw, 32px); margin-bottom: 16px; }
+.territorio-tarjeta p { font-size: 18px; line-height: 1.68; color: var(--crema); }
+@media (max-width: 900px) {
+  .territorios { grid-template-columns: 1fr; }
+}
+
+/* Un bloque sin titulo propio abre con su frase en negrita mas grande, como entrada */
+.con-entrada p:first-child { font-size: clamp(22px, 1.9vw, 27px); line-height: 1.42; }
+
+/* La cejilla de las pestanas interiores: el nombre de la pestana sobre el titulo, entre dos lineas */
+.cabecera .cejilla-centro { position: relative; z-index: 2; justify-content: center; margin: 120px auto 0; }
+.cabecera .cejilla-centro::after { content: ""; width: 44px; height: 1px; background: var(--durazno); opacity: .7; }
+.cabecera .cejilla-centro + h1 { margin-top: 22px; }
+@media (max-width: 900px) { .cabecera .cejilla-centro { margin-top: 80px; } }
+
+/* Contacto: las dos vias en tarjetas sobre la noche, y los datos de la corporacion al pie */
+.vias-contacto { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; max-width: 1040px; margin: 0 auto; position: relative; z-index: 2; }
+.via-contacto { display: flex; flex-direction: column; background: rgba(255,245,234,.05); border: 1px solid rgba(255,207,151,.22); border-radius: 22px; padding: 40px 36px 40px; }
+.via-contacto h3 { color: var(--durazno); font-size: clamp(24px, 2.2vw, 30px); margin-bottom: 18px; }
+.via-contacto p { font-size: 18px; line-height: 1.65; color: var(--crema); }
+.via-contacto .boton { margin-top: auto; align-self: flex-start; }
+.via-contacto p:last-of-type { margin-bottom: 36px; }
+.datos-contacto { text-align: center; padding-top: 80px; padding-bottom: 84px; }
+.datos-contacto p { font-size: 18px; line-height: 1.5; }
+.datos-contacto p + p { margin-top: 4px; }
+@media (max-width: 900px) {
+  .vias-contacto { grid-template-columns: 1fr; }
+  .via-contacto { padding: 32px 26px; }
+}
+
+/* En pantallas angostas el tardigrado va arriba, completo, y los pilares debajo */
+@media (max-width: 1100px) {
+  .organismo { grid-template-columns: 1fr; grid-template-rows: none; height: auto; max-width: 720px; }
+  .organismo .pilar.izq, .organismo .pilar.der { grid-column: 1; grid-row: auto !important; text-align: left; }
+  .organismo .cuerpo { grid-column: 1; grid-row: 1; width: 230px; height: auto; aspect-ratio: 340 / 744; justify-self: center; margin-bottom: 18px; }
+  .organismo .cuerpo .filamentos, .organismo .cuerpo .marcas { display: none; }
+}
+
+/* Contacto con mas intencion: la entrada a dos columnas, tarjetas parejas y las redes */
+.contacto-entrada { display: grid; grid-template-columns: 5fr 6fr; gap: clamp(32px, 5vw, 72px); align-items: center; max-width: 1080px; margin: 0 auto; position: relative; z-index: 2; }
+.contacto-entrada .foto { aspect-ratio: 4 / 5; }
+.contacto-entrada p { font-size: clamp(18px, 1.5vw, 20px); line-height: 1.65; }
+.via-contacto .icono { margin: 0 0 24px; }
+.via-contacto .boton { align-self: stretch; text-align: center; }
+.redes { display: flex; gap: 14px; margin: 22px 0 26px; }
+.redes a { width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(255,207,151,.45); color: var(--durazno); display: flex; align-items: center; justify-content: center; }
+.datos-contacto .redes { justify-content: center; margin: 22px 0 0; }
+.datos-contacto .redes a { border-color: rgba(22,33,53,.3); color: var(--navy); }
+@media (max-width: 900px) {
+  .contacto-entrada { grid-template-columns: 1fr; }
+  .contacto-entrada .foto { aspect-ratio: 4 / 3; }
+}
+
+/* Contacto: la huella completa de Yovis, roja, la marca que deja un toque. Es la unica huella
+   completa del sitio; la textura de los fondos oscuros es otra cosa (Eva, 29 nov 2026) */
+.huella-contacto { width: min(100%, 290px); height: auto; justify-self: center; opacity: .88; }
+@media (max-width: 900px) { .huella-contacto { width: 170px; } }
+
+/* Trayectoria: el mosaico de cuatro fotos ocupa el alto del texto, con fotos grandes (Eva, 29 nov) */
+.est-fila.con-galeria { grid-template-columns: 1fr 1.2fr; align-items: stretch; }
+.con-galeria .galeria4 { grid-template-rows: 1fr 1fr; min-height: 460px; }
+.con-galeria .galeria4 .foto { aspect-ratio: auto; height: 100%; }
+@media (max-width: 900px) { .est-fila.con-galeria { grid-template-columns: 1fr; } .con-galeria .galeria4 { min-height: 0; } .con-galeria .galeria4 .foto { aspect-ratio: 3 / 2; } }
+
+/* El menu del celular: el boton abre la lista de pestanas */
+button.menu { background: none; border: 0; padding: 8px 0; font: inherit; font-size: 17px; cursor: pointer; }
+@media (max-width: 900px) {
+  .barra.abierta nav { display: flex; flex-direction: column; gap: 16px; position: absolute; top: calc(100% + 10px); right: var(--margen);
+    background: var(--navy); border: 1px solid rgba(255,207,151,.3); border-radius: 16px; padding: 20px 26px; z-index: 10; }
+}
+
+/* El titular del Inicio se parte antes de "es la llave!": asi el signo de apertura no queda sobre la "l" de abajo */
+.junto { white-space: nowrap; }
+.portada h1 { line-height: 1.04; }
