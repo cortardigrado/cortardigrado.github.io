@@ -380,3 +380,8 @@ button.menu { background: none; border: 0; padding: 8px 0; font: inherit; font-s
 /* El titular del Inicio se parte antes de "es la llave!": asi el signo de apertura no queda sobre la "l" de abajo */
 .junto { white-space: nowrap; }
 .portada h1 { line-height: 1.04; }
+
+/* El cierre del Inicio, centrado como en el doc de Eva (29 nov 2026) */
+.cierre-centrado { text-align: center; }
+.cierre-centrado .filete { margin-left: auto; margin-right: auto; }
+.cierre-centrado h2 { margin-left: auto; margin-right: auto; max-width: 860px; }
