@@ -394,3 +394,7 @@ footer > a.whatsapp-flotante { position: fixed; right: 24px; bottom: 24px; z-ind
 .whatsapp-flotante:hover { transform: scale(1.07); }
 @media (max-width: 900px) { footer > a.whatsapp-flotante { right: 16px; bottom: 16px; width: 56px; height: 56px; } }
 @media print { .whatsapp-flotante { display: none !important; } }
+
+/* El lema va centrado bajo el logo, con puntos medios (Eva, 29 nov 2026) */
+.barra > a { display: inline-flex; flex-direction: column; align-items: center; }
+.lema { text-align: center; }
