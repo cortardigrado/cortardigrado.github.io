@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://tardigrado.org/</loc><lastmod>2026-11-29</lastmod></url>
-  <url><loc>https://tardigrado.org/Manifiesto.html</loc><lastmod>2026-11-29</lastmod></url>
-  <url><loc>https://tardigrado.org/Trayectoria.html</loc><lastmod>2026-11-29</lastmod></url>
-  <url><loc>https://tardigrado.org/Lo-que-hacemos.html</loc><lastmod>2026-11-29</lastmod></url>
-  <url><loc>https://tardigrado.org/Contacto.html</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://tardigrado.org/manifiesto</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://tardigrado.org/trayectoria</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://tardigrado.org/lo-que-hacemos</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://tardigrado.org/contacto</loc><lastmod>2026-11-29</lastmod></url>
 </urlset>

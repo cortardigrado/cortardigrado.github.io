@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Corporación Tardígrado</title>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<script>
+  // Las direcciones viejas del sitio (con .html o con mayúscula) llevan a las nuevas (29 nov 2026)
+  (function () {
+    var nuevas = { "manifiesto": "/manifiesto", "trayectoria": "/trayectoria", "lo-que-hacemos": "/lo-que-hacemos", "contacto": "/contacto", "index": "/", "inicio": "/" };
+    var ruta = location.pathname.replace(/^\/+|\/+$/g, "").replace(/\.html$/i, "").toLowerCase();
+    if (nuevas[ruta]) { location.replace(nuevas[ruta] + location.search + location.hash); }
+  })();
+</script>
+<style>
+  @font-face { font-family: "Andada Pro"; src: url("/assets/AndadaPro.ttf") format("truetype"); font-weight: 400 800; }
+  html, body { margin: 0; min-height: 100%; background: #162135; }
+  body { display: flex; min-height: 100vh; align-items: center; justify-content: center; text-align: center;
+    font-family: "Andada Pro", Georgia, serif; color: #FFF5EA; padding: 24px; box-sizing: border-box; }
+  img { width: 210px; }
+  h1 { font-weight: 600; font-size: 34px; margin: 48px 0 28px; }
+  a.boton { display: inline-block; background: #5E8841; color: #FFF5EA; text-decoration: none; font-weight: 700;
+    font-size: 18px; padding: 15px 32px; border-radius: 999px; }
+</style>
+</head>
+<body>
+  <div>
+    <img src="/assets/logo_durazno.svg" alt="Corporación Tardígrado">
+    <h1>Esta página no existe.</h1>
+    <a class="boton" href="/">Ir al inicio</a>
+  </div>
+</body>
+</html>
