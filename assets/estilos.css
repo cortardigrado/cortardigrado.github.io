@@ -398,3 +398,34 @@ footer > a.whatsapp-flotante { position: fixed; right: 24px; bottom: 24px; z-ind
 /* El lema va centrado bajo el logo, con puntos medios (Eva, 29 nov 2026) */
 .barra > a { display: inline-flex; flex-direction: column; align-items: center; }
 .lema { text-align: center; }
+
+/* Escala de computador, mas contenida: en pantallas como la de un portatil (1366 x 768) los titulos y
+   bloques se veian demasiado grandes (Eva, 29 nov 2026). El celular no cambia. */
+@media (min-width: 901px) {
+  body { font-size: 17.5px; }
+  .seccion { padding: 96px var(--margen) 104px; }
+  .estacion { padding: 92px var(--margen) 100px; }
+  .portada-cuerpo { padding: 118px var(--margen) 150px !important; }
+  h1 { font-size: clamp(46px, 5.6vw, 84px); margin-bottom: 28px; }
+  .sub { font-size: clamp(18px, 1.45vw, 21px); }
+  h2 { font-size: clamp(32px, 3.5vw, 48px); margin-bottom: 30px; }
+  h3 { font-size: clamp(22px, 2vw, 27px); }
+  .vias h3 { font-size: clamp(26px, 2.3vw, 32px); }
+  .vias p, .propuestas p, .territorio-tarjeta p, .via-contacto p, .datos-contacto p { font-size: 17px; }
+  .propuestas h3, .territorio-tarjeta h3, .via-contacto h3 { font-size: clamp(22px, 2vw, 27px); }
+  .cierre h2 { font-size: clamp(26px, 2.6vw, 34px); }
+  .bloque-manifiesto { font-size: clamp(18px, 1.35vw, 20px); }
+  .con-entrada p:first-child, .entrada .est-texto p:first-child { font-size: clamp(20px, 1.6vw, 23px); }
+  .est-texto p, .territorio p, .contacto-entrada p, .propuesta-cierre p { font-size: clamp(17px, 1.3vw, 18.5px); }
+  .est-texto h3 { font-size: clamp(24px, 2.2vw, 29px); }
+  .boton { font-size: 17px; padding: 14px 28px; margin-top: 36px; }
+  .cabecera { padding-bottom: 96px; }
+  .cabecera .cejilla-centro { margin-top: 92px; }
+  .cabecera h1 { font-size: clamp(32px, 4vw, 56px); }
+  .hoja h1 { font-size: clamp(28px, 3.6vw, 46px); }
+  .numeral { font-size: clamp(28px, 2.6vw, 34px); }
+  .movimiento h2 { font-size: clamp(20px, 2vw, 26px); }
+  .movimiento p { font-size: clamp(17px, 1.3vw, 18.5px); }
+  .logo { width: 190px; }
+  nav { font-size: 16px; }
+}
